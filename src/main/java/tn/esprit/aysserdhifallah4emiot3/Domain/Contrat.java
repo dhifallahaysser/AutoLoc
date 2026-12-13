@@ -1,5 +1,6 @@
 package tn.esprit.aysserdhifallah4emiot3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -25,8 +26,10 @@ public class Contrat {
     boolean valide;
 
     @OneToOne(mappedBy = "contrat")
+    @JsonIgnore
     Reservation reservation;
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @JsonIgnore
     List<Paiement> paiements = new ArrayList<>();
 }

@@ -1,5 +1,6 @@
 package tn.esprit.aysserdhifallah4emiot3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -27,5 +28,6 @@ public class Client {
     LocalDate dateInscription;
 
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
+    @JsonIgnore
     List<Reservation> reservations = new ArrayList<>();
 }

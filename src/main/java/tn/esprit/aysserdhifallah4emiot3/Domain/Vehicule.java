@@ -1,5 +1,6 @@
 package tn.esprit.aysserdhifallah4emiot3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -34,6 +35,7 @@ public class Vehicule {
     Agence agence;
 
     @OneToMany(mappedBy = "vehicule" )
+    @JsonIgnore
     List<Maintenance> maintenances = new ArrayList<>();
 
     @ManyToMany
@@ -45,5 +47,6 @@ public class Vehicule {
     List<Equipement> equipements = new ArrayList<>();
 
     @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
     List<Reservation> reservations = new ArrayList<>();
 }
